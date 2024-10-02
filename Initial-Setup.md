@@ -1,5 +1,5 @@
 # Setup
-Setting up a Frabica hub is the first step to getting your system working. The preferred method is to use our builder tool on our website which will generate a firmware file that you can flash directly to your device (this is a forthcoming work in progress). For manual setup, please see below.
+Setting up a Frabica hub is the first step to getting your system working. The preferred method is to use our builder tool on our website which will generate a firmware file that you can flash directly to your device (this is a forthcoming work in progress) then skip to [Upload Web Interface](#upload-web-interface). For manual setup, please see below.
 
 ## Manual Setup
 ### Toolchain
