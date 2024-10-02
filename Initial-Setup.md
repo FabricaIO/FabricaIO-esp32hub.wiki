@@ -1,5 +1,5 @@
 # Setup
-Setting up a Frabica hub is the first step to getting your system working. The preferred method is to use our builder tool on our website which will generate a firmware file that you can flash directly to your device (this is a forthcoming work in progress) then skip to [Upload Web Interface](#upload-web-interface). For manual setup, please see below.
+Setting up a Fabrica hub is the first step to getting your system working. The preferred method is to use our builder tool on our website which will generate a firmware file that you can flash directly to your device (this is a forthcoming work in progress) and then skip to [Upload Web Interface](#upload-web-interface). For manual setup, please see below.
 
 ## Manual Setup
 ### Toolchain
@@ -10,7 +10,7 @@ Setting up a Frabica hub is the first step to getting your system working. The p
 
 ### Customize Configuration
 #### platformio.ini
-First rename the `platformio-example.ini` to `platformio.ini`, then close and reopen the project in Visual Studio Code to load the program in PlatformIO. This may take a while to load for the first time. Now you need to customize your project. This involves selecting your target board and adding any additional needed libraries for the devices (actors, sensors, or event receivers) you want to connect to your hub. You can either use the [board explorer](https://docs.platformio.org/en/latest/home/index.html#board-explorer) and [library manager](https://docs.platformio.org/en/latest/home/index.html#library-manager) or edit your `platformio.ini` manually in the three places indicated below. This example has been updated for the `dfrobot_firebeetle2_esp32e` board and the [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput) actor, the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput),  and the [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator) event receiver:
+First rename the `platformio-example.ini` to `platformio.ini`, then close and reopen the project in Visual Studio Code to load the program in PlatformIO. This may take a while to load for the first time. Now you need to customize your project. This involves selecting your target board and adding any additional needed libraries for the devices (actors, sensors, or event receivers) you want to connect to your hub. You can either use the [board explorer](https://docs.platformio.org/en/latest/home/index.html#board-explorer) and [library manager](https://docs.platformio.org/en/latest/home/index.html#library-manager) or edit your `platformio.ini` manually in the three places indicated below. This example has been updated for the `dfrobot_firebeetle2_esp32e` board and the [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput) actor, the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput), and the [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator) event receiver:
 
 ```ini
 [env:dfrobot_firebeetle2_esp32e] ; Change your env: here to match your board
@@ -28,14 +28,15 @@ lib_deps =
     adafruit/Adafruit NeoPixel@^1.12.3
     https://github.com/FabricaIO/actor-GenericOutput
     https://github.com/FabricaIO/sensor-GenericAnalogInput
+    https://github.com/FabricaIO/eventreceiver-LEDIndicator
 ```
 Save your file after editing and let PlatformIO update.
 
 ### DeviceLoader
-Next, open the `lib` folder. Inside there are a lot of folder, but just rename the `DeviceLoader-example` folder to `DeviceLoader`. Inside the newly renamed `DeviceLoader` folder is a folder called `src`, and inside are two files you'll need to edit:
+Next, open the `lib` folder. Inside, rename the `DeviceLoader-example` folder to `DeviceLoader`. Inside the newly renamed `DeviceLoader` folder is a folder called `src`, and inside are two files you'll need to edit:
 
 #### DeviceLoader.h
-In this file, you'll need to add the necessary `#include` directive to include to libraries and devices you're adding, as well as declarations for your devices. An example for the [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput) actor, the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput) is provided below, and the [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator) event receiver. Please refer to each device's documentation for details on their configuration options.
+In this file, you'll need to add the necessary `#include` directive to include to libraries and devices you're adding, as well as declarations for your devices. An example for the [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput) actor, the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput) sensor, and the [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator) event receiver is provided below. Please refer to each device's documentation for details on their configuration options.
 
 ```cpp
 #pragma once
