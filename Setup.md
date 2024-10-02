@@ -1,0 +1,116 @@
+# Setup
+Setting up a Frabica hub is the first step to getting your system working. The preferred method is to use our builder tool on our website which will generate a firmware file that you can flash directly to your device (this is a forthcoming work in progress). For manual setup, please see below.
+
+## Manual Setup
+### Toolchain
+1. First download and install [Visual Studio Code](https://code.visualstudio.com/).
+2. Next, follow the instructions to [install PlatformIO](https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode).
+3. Clone or download this repository to a folder.
+4. Open the project folder with in Visual Studio Code.
+
+### Customize Configuration
+#### platformio.ini
+First rename the `platformio-example.ini` to `platformio.ini`, then close and reopen the project in Visual Studio Code to load the program in PlatformIO. This may take a while to load for the first time. Now you need to customize your project. This involves selecting your target board and adding any additional needed libraries for the devices (actors, sensors, or event receivers) you want to connect to your hub. You can either use the [board explorer](https://docs.platformio.org/en/latest/home/index.html#board-explorer) and [library manager](https://docs.platformio.org/en/latest/home/index.html#library-manager) or edit your `platformio.ini` manually in the three places indicated below. This example has been updated for the `dfrobot_firebeetle2_esp32e` board and the [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput) actor, the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput),  and the [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator) event receiver:
+
+```ini
+[env:dfrobot_firebeetle2_esp32e] ; Change your env: here to match your board
+platform = espressif32
+board = dfrobot_firebeetle2_esp32e ; Change your board here
+framework = arduino
+monitor_speed = 115200
+board_build.partitions = min_spiffs.csv
+lib_deps =     
+    bblanchon/ArduinoJson@^7.2.0
+    alanswx/ESPAsyncWiFiManager@^0.31
+    ottowinter/ESPAsyncWebServer-esphome@^3.2.2
+    fbiego/ESP32Time@^2.0.6
+    ; Add additional libraries here, can be links to git repositories
+    adafruit/Adafruit NeoPixel@^1.12.3
+    https://github.com/FabricaIO/actor-GenericOutput
+    https://github.com/FabricaIO/sensor-GenericAnalogInput
+```
+Save your file after editing and let PlatformIO update.
+
+### DeviceLoader
+Next, open the `lib` folder. Inside there are a lot of folder, but just rename the `DeviceLoader-example` folder to `DeviceLoader`. Inside the newly renamed `DeviceLoader` folder is a folder called `src`, and inside are two files you'll need to edit:
+
+#### DeviceLoader.h
+In this file, you'll need to add the necessary `#include` directive to include to libraries and devices you're adding, as well as declarations for your devices. An example for the [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput) actor, the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput) is provided below, and the [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator) event receiver. Please refer to each device's documentation for details on their configuration options.
+
+```cpp
+#pragma once
+#include <Arduino.h>
+#include <EventBroadcaster.h>
+#include <SensorManager.h>
+#include <ActorManager.h>
+#include <ESP32Time.h>
+
+/******** Put device includes here ********/
+
+#include <EEPROM.h>
+#include <LEDIndicator.h>
+#include <GenericOutput.h>
+#include <GenericAnalogInput.h>
+
+/******** End device includes ********/
+
+/// @brief Allows for loading of sensor, actor, and receiver devices
+class DeviceLoader {
+    public:
+        DeviceLoader(ESP32Time* RTC);
+        bool LoadEventReceivers();
+        bool LoadDevices();
+        
+        /******** Declare sensor, actor, receiver objects here ********/
+
+        LEDIndicator led{D8, 1};
+        GenericOutput output{D3};
+        GenericAnalogInput analogInput{A0};
+
+        /******** End sensor, actor, receiver object declarations ********/
+
+    private:
+        /// @brief Pointer to an ESP32Time object to use
+        ESP32Time* rtc;
+};
+```
+#### DeviceLoader.cpp
+Here you'll add the devices to the respective `ActorManager`, `SensorManager`, and `EventBroadcaster` lists to register the devices on your hub. Again, an example is provided below:
+
+```cpp
+#include "DeviceLoader.h"
+
+/// @brief Creates a new Device Loader
+/// @param RTC A pointer to the RTC object to use
+DeviceLoader::DeviceLoader(ESP32Time* RTC) {
+    rtc = RTC;
+}
+
+/// @brief Loads all event receivers
+/// @return True on success
+bool DeviceLoader::LoadEventReceivers() {
+
+    /******** Add event receivers and loggers here ********/
+
+    EventBroadcaster::addReceiver(&led);
+
+    /******** End event receivers and loggers addition section ********/
+    return true;
+}
+
+/// @brief Loads all sensor and actor devices
+/// @return True on success
+bool DeviceLoader::LoadDevices() {
+    
+    /******** Add senors and actors here ********/
+
+    ActorManager::addActor(&output);
+    SensorManager::addSensor(&analogInput);
+
+    /******** End senor and actor addition section ********/
+    return true;
+}
+```
+
+### Upload Firmware
+If this the first time uploading the firmware you'll need plug your ESP device into your computer via the USB port and use `Upload` arrow on the [PlatformIO toolbar](https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode-toolbar). Otherwise, you can use the web interface to upload your firmware as documented [here]().
