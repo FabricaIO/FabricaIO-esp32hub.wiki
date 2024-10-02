@@ -3,7 +3,7 @@ Setting up a Frabica hub is the first step to getting your system working. The p
 
 ## Manual Setup
 ### Toolchain
-1. First download and install [Visual Studio Code](https://code.visualstudio.com/).
+1. Download and install [Visual Studio Code](https://code.visualstudio.com/).
 2. Next, follow the instructions to [install PlatformIO](https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode).
 3. Clone or download this repository to a folder.
 4. Open the project folder with in Visual Studio Code.
