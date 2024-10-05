@@ -2,7 +2,7 @@
 Adding a new device to the Fabrica-IO platform is highly encouraged! This guide will help you create your new device and, if desired, submit it for review for inclusion in our official database.
 
 ## Basic Structure
-A device starts by inheriting one of several base classes that define what kind of device it is, and then should provide the basic functionality of the device. Fabrica-IO devices rely heavily on inheritance and utility classes to extend this basic functionality in customizable ways. Every device starts as one of four base classes:
+A device starts by inheriting one of several base classes that define what kind of device it is, and then should expand that general functionality to include the functionality of the specific device. Fabrica-IO devices rely heavily on inheritance and utility classes to extend this basic functionality in customizable ways. Every device starts as one of four base classes:
 * A sensor: This device is used to record measurements of any kind.
 * An actor: This device is used to perform a particular action. This action could be controlling some physical device like a motor, or a purely software action like recording data or triggering a webhook.
 * An event receiver: This device receives events from the device hub, things like "The hub is starting up", "The hub is updating", or "There was an error". The event receiver can then react to these events to inform the user, like show a message on screen or change the color of an LED.
