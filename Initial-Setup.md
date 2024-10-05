@@ -12,7 +12,7 @@ Setting up a Fabrica hub is the first step to getting your system working. The p
 #### platformio.ini
 First rename the `platformio-example.ini` to `platformio.ini`, then close and reopen the project in Visual Studio Code to load the program in PlatformIO. This may take a while to load for the first time. Now you need to customize your project. This involves selecting your target board and adding any additional needed libraries for the devices (actors, sensors, or event receivers) you want to connect to your hub. You can either use the [board explorer](https://docs.platformio.org/en/latest/home/index.html#board-explorer) and [library manager](https://docs.platformio.org/en/latest/home/index.html#library-manager) or edit your `platformio.ini` manually in the three places indicated below. This example has been updated for the `dfrobot_firebeetle2_esp32e` board and the [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput) actor, the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput), the [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator) event receiver, and the [SerialLogger](https://github.com/FabricaIO/logreceiver-SerialLogger) log receiver:
 
-> [!CAUTION]
+> [!WARNING]
 > While no devices are required to be included in a configuration, it is strongly recommended to include at least one `LogReceiver` device as this greatly helps with any troubleshooting.
 
 ```ini
