@@ -2,25 +2,26 @@
 Adding a new device to the Fabrica-IO platform is highly encouraged! This guide will help you create your new device and, if desired, submit it for review for inclusion in our official database.
 
 ## Basic Structure
-A device starts by inheriting one of several base classes that define what kind of device it is, and then should provide the basic functionality of the device. Fabrica-IO devices relay heavily on inheritance and utility classes to extend this basic functionality in customizable ways. Every device starts as one of three base classes:
+A device starts by inheriting one of several base classes that define what kind of device it is, and then should provide the basic functionality of the device. Fabrica-IO devices rely heavily on inheritance and utility classes to extend this basic functionality in customizable ways. Every device starts as one of four base classes:
 * A sensor: This device is used to record measurements of any kind.
 * An actor: This device is used to perform a particular action. This action could be controlling some physical device like a motor, or a purely software action like recording data or triggering a webhook.
 * An event receiver: This device receives events from the device hub, things like "The hub is starting up", "The hub is updating", or "There was an error". The event receiver can then react to these events to inform the user, like show a message on screen or change the color of an LED.
+* A log receiver: This device receives logging messages from the system for debugging or informational purposes. It can ten output these messages anywhere for the user to access, such as a serial monitor, a webhook, or a screen.
 This guide go creating each of these devices one at a time.
 
 ## Saving and Loading Configurations
-Both sensor and actor classes also inherit from the `DeviceConfig` class which provides an interface for saving and loading configurations of these devices. These configurations are optional, so you only need to worry about it if your device needs it. Still, if you'd like to implement a configuration, this will take you through the process, otherwise you can skip to the section on the relevant device you want to create.
+Both sensor and actor classes also inherit from the `DeviceConfig` class which provides an interface for saving and loading any desired configurations of these devices. These configurations are optional, so you only need to worry about it if your device needs it. Still, if you'd like to implement a configuration, this will take you through the process, otherwise you can skip to the section on the relevant device you want to create.
 
-The device configuration gives you access to four function detailed below with examples from the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput) device where appropriate:
+The device configuration gives you access to four functions detailed below with examples from the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput) device where appropriate:
 
 ### `saveConfig(String path, String contents)`
-This function will save a configuration string `contents` to a file indicated by the full path in `path`. It returns a `true` on success.
+This function will save a configuration string `contents` to a file indicated by the full path in `path`. It returns a `true` on success, and is already implemented.
 
 ### `checkConfig(String path)`
-This function will check if a configuration file, indicated by the full path `path`, exists and return a true or false based on if it exists or not.
+This function will check if a configuration file, indicated by the full path `path`, exists and return a true or false based on if it exists or not, and is already implemented.
 
 ### `getConfig()`
-This function should be implemented in such a way so that it returns a valid JSON string of all the configurable options for the device.
+This function should be implemented in the device such that it returns a valid JSON string of all the configurable options for the device.
 ```cpp
 String GenericAnalogInput::getConfig() {
     // Allocate the JSON document
@@ -41,7 +42,7 @@ String GenericAnalogInput::getConfig() {
 ```
 
 ### `setConfig(String config, bool save)`
-This function should be implemented such that it updates the current config to match that provided by the JSON config string. Optionally, this updated configuration should be saved to non-volatile storage of some sort. It should return a `true` or `false` based on if it succeeds in updating the configuration.
+This function should be implemented in the device such that it updates the current config to match that provided by the JSON config string. Optionally, this updated configuration should be saved to non-volatile storage of some sort. It should return a `true` or `false` based on if it succeeds in updating/saving the configuration.
 ```cpp
 bool GenericAnalogInput::setConfig(String config, bool save) {
     // Allocate the JSON document
@@ -50,8 +51,8 @@ bool GenericAnalogInput::setConfig(String config, bool save) {
     DeserializationError error = deserializeJson(doc, config);
     // Test if parsing succeeds.
     if (error) {
-        Serial.print(F("Deserialization failed: "));
-        Serial.println(error.f_str());
+        Logger.print(F("Deserialization failed: "));
+        Logger.println(error.f_str());
         return false;
     }
     // Assign loaded values
@@ -168,7 +169,7 @@ This function is optional and is used to run and calibration routines on the sen
 The example below comes from the [DFSoilMoisture](https://github.com/FabricaIO/sensor-DFSoilMoisture) sensor.
 ```cpp
 DFSoilMoisture::calibrate(int step) {
-    Serial.println("Calibrating soil moisture sensor, step " + String(step));
+    Logger.println("Calibrating soil moisture sensor, step " + String(step));
     std::tuple<Sensor::calibration_response, String> response;
     int new_value;
     switch (step) {
@@ -183,7 +184,7 @@ DFSoilMoisture::calibrate(int step) {
                 delay(50);
             }
             add_config.AirValue = new_value;
-            Serial.println("New air value: " + String(add_config.AirValue));
+            Logger.println("New air value: " + String(add_config.AirValue));
             response = { Sensor::calibration_response::next, "Submerge sensor in water to indicated max line, then click next." };
             break;
         case 2:
@@ -194,7 +195,7 @@ DFSoilMoisture::calibrate(int step) {
                 delay(50);
             }
             add_config.WaterValue = new_value;
-            Serial.println("New water value: " + String(add_config.WaterValue));
+            Logger.println("New water value: " + String(add_config.WaterValue));
             if (saveConfig(config_path, getConfig())) {
                 response = { Sensor::calibration_response::done, "Calibration successful" };
             } else {
