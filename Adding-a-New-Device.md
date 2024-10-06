@@ -72,6 +72,16 @@ bool GenericAnalogInput::setConfig(String config, bool save) {
 }
 ```
 
+### Constructor
+For devices that take a configuration, it's recommended to include a constructor that can be used to set any default values. This is so that more than one of the same devices can be used on a hub without causing potential conflicts before the user can configure them.
+
+```cpp
+GenericAnalogInput::GenericAnalogInput(int Pin, String configFile) {
+    config_path = "/settings/sig/" + configFile;
+    analog_config.Pin = Pin;
+}
+```
+
 ## Creating a Sensor
 To create a sensor, first you need to inherit the sensor class, which has the following structure:
 ```cpp
@@ -117,12 +127,12 @@ The important things to note for right now are the `Description`, which you will
 
 ### Description
 * `parameterQuantity`: This value is the number of parameters the sensor measures
-* `type`: This describes the type of sensor this is.
+* `type`: This describes the type of sensor this is
 * `name`: The is the name of the sensor
-* `parameters`: This is a list of the names of parameters the sensor measures. This should be arranged in the same order as values are added to the `values` vector.
-* `units`: This is a list of units that correspond to each measured parameter in the `parameters` list.
+* `parameters`: This is a list of the names of parameters the sensor measures. This should be arranged in the same order as values are added to the `values` vector
+* `units`: This is a list of units that correspond to each measured parameter in the `parameters` list
 * `id`: The id number of the sensor
-* `version`: This is a version string for the code for this sensor.
+* `version`: This is a version string for the code for this sensor
 
 ### `begin()`
 This function is optional, and is used to do any required setup or initialization for the sensor, including loading any saved configuration options. Will return a `true` or `false` based on if this setup succeeds or not.
@@ -208,5 +218,198 @@ DFSoilMoisture::calibrate(int step) {
         break;
     }
     return response;
+}
+```
+## Creating an Actor
+To create an actor, first you need to inherit the actor class, which has the following structure:
+```cpp
+/// @brief Holds the description of the device capable of receiving signals
+struct {
+    /// @brief The number of signals this device can receive
+    int actionQuantity;
+
+    /// @brief The type of device this is
+    String type;
+
+    /// @brief The name of this device
+    String name;
+    
+    /// @brief Contains of map of signals this device can receive and their ID numbers. Signal names must contain only alphanumeric and underscores, and contain at least one letter
+    std::map<String, int> actions;
+
+    /// @brief The ID of this device
+    int id;
+
+    /// @brief The version of the actor code
+    String version = "0.0.1";
+} Description;
+
+virtual bool begin();
+virtual std::tuple<bool, String> receiveAction(int action, String payload = "");
+```
+The important things to note for right now are the `Description`, which you will use to describe the details of the actor and is detailed below, and the `begin` and `receiveAction` functions, which will be used to create the functionality for the actor, and are described, with examples from [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput), further below.
+
+### Description
+* `actionQuantity`: This value is the number of actions the device can perform
+* `type`: This describes the type of actor this is
+* `name`: The is the name of the actor
+* `actions`: This is a map that maps the name of each available action to and ID number for that action
+* `id`: The id number of the actor
+* `version`: This is a version string for the code for this actor
+
+### `begin()`
+This function is optional, and is used to do any required setup or initialization for the actor, including loading any saved configuration options. Will return a `true` or `false` based on if this setup succeeds or not.
+```cpp
+bool GenericOutput::begin() {
+    // Set description
+    Description.actionQuantity = 1;
+    Description.type = "output";
+    Description.name = "Generic Output";
+    Description.actions = {{"state", 0}};
+    Description.id = 0;
+    bool result = false;
+    // Create settings directory if necessary
+    if (!checkConfig(config_path)) {
+        // Set defaults
+        return saveConfig(config_path, getConfig());
+    } else {
+        // Load settings
+        return setConfig(Storage::readFile(config_path), false);
+    }
+}
+```
+
+### `receiveAction(int action, String payload)`
+This function is used to receive a request to perform an action, with `action` being the action ID to perform, and the `payload` is a (optionally JSON) string of data to be used by the action. This function should return a tuple (pair) of values with the second being a response message, and the first being a `true` or 'false`, with the 'true' indicating the response string is JSON formatted.
+```cpp
+/// @brief Receives a action
+/// @param action The action to process (only option is 0 for set output)
+/// @param payload A 0 or 1 to set the pin low or high
+/// @return JSON response with OK
+std::tuple<bool, String> GenericOutput::receiveAction(int action, String payload) {
+    if (action == 0) {
+        digitalWrite(output_config.Pin, payload.toInt());
+    }    
+    return { true, R"({"Response": "OK"})" };
+}
+```
+
+## Creating a Log Receiver
+To create a log receiver, first you need to inherit the log receiver class, which has the following structure:
+```cpp
+struct {
+    /// @brief The name of the receiver
+    String name;
+    
+    /// @brief The code version of this receiver
+    String version = "0.01";
+} Description;
+
+virtual bool begin();
+virtual bool receiveMessage(String message) = 0;
+virtual bool receiveMessage(char message) = 0;
+```
+
+The important things to note for right now are the `Description`, which you will use to describe the details of the receiver and is detailed below, and the `begin` and `receiveMessage` functions, which will be used to create the functionality for the receiver, and are described, with examples from [SerialLogger](https://github.com/FabricaIO/logreceiver-SerialLogger), further below.
+
+### Description
+* `name`: The is the name of the receiver
+* `version`: This is a version string for the code for this receiver
+
+### `begin()`
+This function is optional, and is used to do any required setup or initialization for the receiver. Will return a `true` or `false` based on if this setup succeeds or not.
+```cpp
+bool SerialLogger::begin() {
+    Description.name = "Serial Logger";
+    Description.version = "0.8";
+    serial->begin(baud);
+    return true;
+}
+```
+
+### `receiveMessage(String message)` and `receiveMessage(char message)`
+This function, or rather pair of functions, receive the log messages as either a `String` or a `char` and output them in the desired manner. It should return `true` on success or `false` otherwise.
+```cpp
+bool SerialLogger::receiveMessage(char message) {
+    serial->print(message);
+    return true;
+}
+
+bool SerialLogger::receiveMessage(String message) {
+    serial->print(message);
+    return true;
+}
+```
+
+## Create an Event Receiver
+To create an event receiver, first you need to inherit the event receiver class, which has the following structure:
+```cpp
+struct {
+    /// @brief The name of the receiver
+    String name;
+    
+    /// @brief The code version of this receiver
+    String version = "0.01";
+} Description;
+
+virtual bool begin();
+virtual bool receiveEvent(int event) = 0;
+```
+
+The important things to note for right now are the `Description`, which you will use to describe the details of the receiver and is detailed below, and the `begin` and `receiveEvent` functions, which will be used to create the functionality for the receiver, and are described, with examples from [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator), further below.
+
+### Description
+* `name`: The is the name of the receiver
+* `version`: This is a version string for the code for this receiver
+
+### `begin()`
+This function is optional, and is used to do any required setup or initialization for the receiver. Will return a `true` or `false` based on if this setup succeeds or not.
+```cpp
+bool LEDIndicator::begin() {
+    Description.name = "LED Indicator";
+    Description.version = "0.8";
+    // Start LEDs
+    if (rgb) {
+        leds.begin();
+        leds.fill(); // Clear LEDs
+        leds.show();
+    } else {
+        pinMode(led_pin, OUTPUT);
+        digitalWrite(led_pin, LOW);
+    }
+    return true;
+}
+```
+
+### `receiveEvent(int event)`
+The function is used to receive, and react to, an event indicated by `event`. The types are events are described in the [EventBroadcaster](https://github.com/FabricaIO/FabricaIO-esp32hub/blob/main/lib/EventBroadcaster/src/EventBroadcaster.h) class, and outlined below:
+```cpp
+enum Events { Clear, Starting, Ready, Updating, Rebooting, Running, WifiConfig, Error };
+```
+
+0. `Clear`: Indicates that the previous event should be cleared if necessary
+1. `Starting`: Indicates that the sensor hub is starting up
+2. `Ready`: Indicates that the senor hub has started successfully
+3. `Updating`: Indicates that the sensor hub is in the process of updating
+4. `Rebooting`: Indicates that the sensor hub has been told to reboot and is, or will shortly, be doing so
+5. `Running`: Indicates that the automation (periodic tasks) are enabled and running
+6. `WifiConfig`: Indicates the the sensor hub has been put into WiFi configuration mode and is ready for setup
+7. `Error`: Indicates an error has occurred
+
+An example of an implementation is given below:
+```cpp
+bool LEDIndicator::receiveEvent(int event) {
+    if (rgb) {
+        leds.fill(color_map[(event]);
+        leds.show();
+    } else {
+        for (int i = 0; i < event; i++) {
+            digitalWrite(led_pin, HIGH);
+            delay (250);
+            digitalWrite(led_pin, LOW);
+            delay (250);
+        }
+    }
+    return true;
 }
 ```
