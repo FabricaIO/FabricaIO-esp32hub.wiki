@@ -392,7 +392,7 @@ enum Events { Clear, Starting, Ready, Updating, Rebooting, Running, WifiConfig, 
 2. `Ready`: Indicates that the senor hub has started successfully
 3. `Updating`: Indicates that the sensor hub is in the process of updating
 4. `Rebooting`: Indicates that the sensor hub has been told to reboot and is, or will shortly, be doing so
-5. `Running`: Indicates that the automation (periodic tasks) are enabled and running
+5. `Running`: Indicates that the automation (periodic tasks) are currently running
 6. `WifiConfig`: Indicates the the sensor hub has been put into WiFi configuration mode and is ready for setup
 7. `Error`: Indicates an error has occurred
 
