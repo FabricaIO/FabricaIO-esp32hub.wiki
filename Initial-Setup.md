@@ -40,7 +40,7 @@ Save your file after editing and let PlatformIO update.
 Next, open the `lib` folder. Inside, rename the `DeviceLoader-example` folder to `DeviceLoader`. Inside the newly renamed `DeviceLoader` folder is a folder called `src`, and inside are two files you'll need to edit:
 
 #### DeviceLoader.h
-In this file, you'll need to add the necessary `#include` directive to include to libraries and devices you're adding, as well as declarations for your devices. An example for the [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput) actor, the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput) sensor, the [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator) even receiver, and the [SerialLogger](https://github.com/FabricaIO/logreceiver-SerialLogger) log receiver receiver is provided below. Please refer to each device's documentation for details on their configuration options.
+In this file, you'll need to add the necessary `#include` directive to include to libraries and devices you're adding, as well as declarations for your devices. An example for the [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput) actor, the [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput) sensor, the [LEDIndicator](https://github.com/FabricaIO/eventreceiver-LEDIndicator) event receiver, and the [SerialLogger](https://github.com/FabricaIO/logreceiver-SerialLogger) log receiver is provided below. Please refer to each device's documentation for details on their configuration options.
 
 ```cpp
 #pragma once
