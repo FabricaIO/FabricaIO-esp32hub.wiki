@@ -1,6 +1,9 @@
 # Device Creation
 Adding a new device to the Fabrica-IO platform is highly encouraged! This guide will help you create your new device and, if desired, submit it for review for inclusion in our official database.
 
+> [!WARNING]
+> All devices should _**not**_ use the Arduino `Serial`, or any other object, for providing debug or other information to the user. Instead, the `Logger` object should _**always**_ be used as a drop-in replacement.
+
 ## Basic Structure
 A device starts by inheriting one of several base classes that define what kind of device it is, and then should expand that general functionality to include the functionality of the specific device. Fabrica-IO devices rely heavily on inheritance and utility classes to extend this basic functionality in customizable ways. Every device starts as one of four base classes:
 * A sensor: This device is used to record measurements of any kind.
