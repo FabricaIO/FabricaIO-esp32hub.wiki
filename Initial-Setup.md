@@ -53,7 +53,6 @@ In this file, you'll need to add the necessary `#include` directive to include t
 
 /******** Put device includes here ********/
 
-#include <EEPROM.h>
 #include <LEDIndicator.h>
 #include <SerialLogger.h>
 #include <GenericOutput.h>
@@ -65,7 +64,7 @@ In this file, you'll need to add the necessary `#include` directive to include t
 class DeviceLoader {
     public:
         DeviceLoader(ESP32Time* RTC);
-        bool LoadEventReceivers();
+        bool LoadReceivers();
         bool LoadDevices();
         
         /******** Declare sensor, actor, receiver objects here ********/
@@ -94,9 +93,9 @@ DeviceLoader::DeviceLoader(ESP32Time* RTC) {
     rtc = RTC;
 }
 
-/// @brief Loads all event receivers
+/// @brief Loads all receivers
 /// @return True on success
-bool DeviceLoader::LoadEventReceivers() {
+bool DeviceLoader::LoadReceivers() {
 
     /******** Add event receivers and loggers here ********/
     
