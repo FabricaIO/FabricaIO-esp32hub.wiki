@@ -148,6 +148,7 @@ bool GenericAnalogInput::begin() {
     Description.parameterQuantity = 1;
     Description.parameters = {"Analog Signal"};
     Description.units = {"mv"};
+    values.resize(Description.parameterQuantity);
     bool result = false;
     // Check if config exists
     if (!checkConfig(config_path)) {
