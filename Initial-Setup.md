@@ -124,4 +124,4 @@ bool DeviceLoader::LoadDevices() {
 If this the first time uploading the firmware you'll need plug your ESP device into your computer via the USB port and use `Upload` arrow on the [PlatformIO toolbar](https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode-toolbar). Otherwise, you can use the web interface to upload your firmware as documented [here]().
 
 ## Upload Web Interface
-While not required, it's strongly recommended that you connect your device to a WiFi network following [these instructions]() and upload the default web interface files as detailed in [these instructions]().
+While not required, it's strongly recommended that you connect your device to a WiFi network following [these instructions](https://github.com/FabricaIO/FabricaIO-esp32hub/wiki/WiFi-and-Web-Interface#connecting-to-wifi) and upload the default web interface files as detailed in [these instructions](https://github.com/FabricaIO/FabricaIO-esp32hub/wiki/WiFi-and-Web-Interface#updating-the-web-interface).
