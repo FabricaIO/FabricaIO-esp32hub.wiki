@@ -77,10 +77,12 @@ bool GenericAnalogInput::setConfig(String config, bool save) {
 
 ### Constructor
 For devices that take a configuration, it's recommended to include a constructor that can be used to set any default values. This is so that more than one of the same devices can be used on a hub without causing potential conflicts before the user can configure them.
+> [!TIP]
+> If more than one instance of the device can be attached at the same time, the constructor should allow for the setting of any potentially conflicting parameters (configuration file path, pin numbers to use, etc...) so there won't be any conflicts at boot. It's best practice to put configuration files for sensor devices in the `/settings/sen/` folder, and for actor devices in the `/settings/act/` folder.
 
 ```cpp
 GenericAnalogInput::GenericAnalogInput(int Pin, String configFile) {
-    config_path = "/settings/sig/" + configFile;
+    config_path = "/settings/sen/" + configFile;
     analog_config.Pin = Pin;
 }
 ```
