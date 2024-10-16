@@ -127,7 +127,7 @@ By default, the device hub will use an onboard partition of the flash memory for
 board_build.partitions = min_spiffs.csv
 ```
 
-You can also use an SD or MMC card for storage instead, if you need a lot of file storage space. You can hook up an SD card via SPI or SDIO, or an MMC card via SDIO. To switch your storage, hook up the storage device to the correct bus/pins on your device hub, then change the `main.cpp` code in the `setup()` function below:
+You can also use an SD or MMC card for storage instead, if you need a lot of file storage space. You can hook up an SD card via SPI or SDIO, or an MMC card via SDIO. To switch your storage, hook up the storage device to the correct bus/pins on your device hub, then change the code in the `setup()` function in the `main.cpp` file shown below:
 
 ```cpp
 // Start storage
