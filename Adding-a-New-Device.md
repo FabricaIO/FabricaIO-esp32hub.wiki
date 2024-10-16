@@ -421,7 +421,7 @@ bool LEDIndicator::receiveEvent(int event) {
 ```
 
 ## Utility Classes
-Once you have a base device working, an advanced feature is the ability to extend it's functionality through utility classes. Utility classes can be used to add functionality to a device. There are generally two types or utility classes: Built-in, and external. Built-in utility classes are always available and should be inherited by any device wishing to implement that functionality, examples of how to use these utility classes are detailed below. The built-in utility classes are:
+Once you have a base device working, an advanced feature is the ability to extend its functionality through utility classes. Utility classes can be used to add functionality to a device. There are generally two types or utility classes: Built-in, and external. Built-in utility classes are always available and should be inherited by any device wishing to implement that functionality, examples of how to use these utility classes are detailed below. The built-in utility classes are:
 
 * [PeriodicTask](https://github.com/FabricaIO/FabricaIO-esp32hub/tree/main/lib/PeriodicTask/src): Let's devices register tasks to be run at regular intervals
 * [DeviceConfig](https://github.com/FabricaIO/FabricaIO-esp32hub/tree/main/lib/DeviceConfig/src): Let's devices load and save user configurable options
@@ -429,7 +429,7 @@ Once you have a base device working, an advanced feature is the ability to exten
 >[!TIP]
 >The DeviceConfig class in already included by default with all sensors and actors as described [above](https://github.com/FabricaIO/FabricaIO-esp32hub/wiki/Adding-a-New-Device/_edit#saving-and-loading-configurations), so it won't be covered here.
 
-External utility classes are optionally included in a hub's code when needed, and can be instantiated in a device to access their functionality. Examples of external utility classes include:
+External utility classes are optionally included in a hub's code when needed, and can be instantiated in a device class to access their functionality. Examples of external utility classes include:
 
 * [Webhook](https://github.com/FabricaIO/util-Webhook): Provides an easy way for devices to make wabhook calls
 * [ParamaterTrigger](https://github.com/FabricaIO/util-ParameterTrigger): Provides an easy way for devices to check the value of one or more sensor parameters and optionally trigger an action based on that value. This is often combined with the [PeriodicTask](https://github.com/FabricaIO/FabricaIO-esp32hub/tree/main/lib/PeriodicTask/src) functionality
