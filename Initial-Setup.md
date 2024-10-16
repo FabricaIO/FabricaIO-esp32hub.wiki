@@ -49,7 +49,6 @@ In this file, you'll need to add the necessary `#include` directive to include t
 #include <SensorManager.h>
 #include <LogBroadcaster.h>
 #include <ActorManager.h>
-#include <ESP32Time.h>
 
 /******** Put device includes here ********/
 
@@ -75,10 +74,6 @@ class DeviceLoader {
         GenericAnalogInput analogInput{A0};
 
         /******** End sensor, actor, receiver object declarations ********/
-
-    private:
-        /// @brief Pointer to an ESP32Time object to use
-        ESP32Time* rtc;
 };
 ```
 #### DeviceLoader.cpp
@@ -86,12 +81,6 @@ Here you'll add the devices to the respective `ActorManager`, `SensorManager`, `
 
 ```cpp
 #include "DeviceLoader.h"
-
-/// @brief Creates a new Device Loader
-/// @param RTC A pointer to the RTC object to use
-DeviceLoader::DeviceLoader(ESP32Time* RTC) {
-    rtc = RTC;
-}
 
 /// @brief Loads all receivers
 /// @return True on success
