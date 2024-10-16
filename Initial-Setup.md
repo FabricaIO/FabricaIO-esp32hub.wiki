@@ -127,11 +127,11 @@ if (!Storage::begin()) {
 }
 ```
 
-For SPI, change that code to match the below example, replacing the `POCI`, `PICO`, `SCK`, and `CS` with the appropriate pin numbers:
+For SPI, change that code to match the below example, replacing the `SDI`, `SDO`, `SCK`, and `CS` with the appropriate pin numbers:
 
 ```cpp
 // Start storage
-if (!Storage::begin(POCI, PICO, SCK, CS)) {
+if (!Storage::begin(SDI, SDO, SCK, CS)) {
     EventBroadcaster::broadcastEvent(EventBroadcaster::Events::Error);
     Logger.println("Could not start storage");
     while(true);
