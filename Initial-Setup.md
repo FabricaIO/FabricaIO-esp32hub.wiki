@@ -120,6 +120,48 @@ bool DeviceLoader::LoadDevices() {
 }
 ```
 
+#### Storage
+By default, the device hub will use an onboard partition of the flash memory for file storage. Also by default, this partition is shrunk to the smallest size to maximize space for the firmware code. If you don't need the extra code storage space, you can increase the size of the file partition by commenting out or removing the below line from the `platformio.ini` file:
+
+```ini
+board_build.partitions = min_spiffs.csv
+```
+
+You can also use an SD or MMC card for storage instead, if you need a lot of file storage space. You can hook up an SD card via SPI or SDIO, or an MMC card via SDIO. To switch your storage, hook up the storage device to the correct bus/pins on your device hub, then change the `main.cpp` code in the `setup()` function below:
+
+```cpp
+// Start storage
+if (!Storage::begin()) {
+    EventBroadcaster::broadcastEvent(EventBroadcaster::Events::Error);
+    Logger.println("Could not start storage");
+    while(true);
+}
+```
+
+For SPI, change that code to match the below example, replacing the `CIPO`, `COPI`, `SCK`, and `CS` with the appropriate pin numbers:
+
+```cpp
+// Start storage
+if (!Storage::begin(CIPO, COPI, SCK, CS)) {
+    EventBroadcaster::broadcastEvent(EventBroadcaster::Events::Error);
+    Logger.println("Could not start storage");
+    while(true);
+}
+```
+
+For and SDIO interface, change it to the below example, again replacing the parameters with the appropriate pin numbers:
+
+```cpp
+// Start storage
+if (!Storage::begin(CLK, CMD, D0, D1, D2, D3)) {
+    EventBroadcaster::broadcastEvent(EventBroadcaster::Events::Error);
+    Logger.println("Could not start storage");
+    while(true);
+}
+```
+
+Note that if you add or move an external storage device, no files will be transferred between the internal and external storage, you'll need to add all desired files from scratch.
+
 ### Upload Firmware
 If this the first time uploading the firmware you'll need plug your ESP device into your computer via the USB port and use `Upload` arrow on the [PlatformIO toolbar](https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode-toolbar). Otherwise, you can use the web interface to upload your firmware as documented [here]().
 
