@@ -62,7 +62,7 @@ In this file, you'll need to add the necessary `#include` directive to include t
 /// @brief Allows for loading of sensor, actor, and receiver devices
 class DeviceLoader {
     public:
-        DeviceLoader(ESP32Time* RTC);
+        DeviceLoader();
         bool LoadReceivers();
         bool LoadDevices();
         
