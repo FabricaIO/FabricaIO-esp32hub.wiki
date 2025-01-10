@@ -114,9 +114,6 @@ struct {
 	/// @brief The units associated with each measurement parameter
 	std::vector<String> units;
 
-	/// @brief The ID of this sensor
-	int id;
-
 	/// @brief The version of the sensor code
 	String version = "0.0.1";
 } Description;
@@ -146,7 +143,6 @@ bool GenericAnalogInput::begin() {
     // Set description
     Description.type = "analog input";
     Description.name = "Generic Analog Input";
-    Description.id = 0;
     Description.parameterQuantity = 1;
     Description.parameters = {"Analog Signal"};
     Description.units = {"mv"};
@@ -243,9 +239,6 @@ struct {
     /// @brief Contains of map of actions this device can perform and their ID numbers. Actor names must contain only alphanumeric and underscores, and contain at least one letter
     std::map<String, int> actions;
 
-    /// @brief The ID of this device
-    int id;
-
     /// @brief The version of the actor code
     String version = "0.0.1";
 } Description;
@@ -272,7 +265,6 @@ bool GenericOutput::begin() {
     Description.type = "output";
     Description.name = "Generic Output";
     Description.actions = {{"state", 0}};
-    Description.id = 0;
     bool result = false;
     // Create settings directory if necessary
     if (!checkConfig(config_path)) {
