@@ -11,7 +11,11 @@ A device starts by inheriting one of several base classes that define what kind 
 * An event receiver: This device receives events from the device hub, things like "The hub is starting up", "The hub is updating", or "There was an error". The event receiver can then react to these events to inform the user, like show a message on screen or change the color of an LED.
 * A log receiver: This device receives logging messages from the system for debugging or informational purposes. It can then output these messages anywhere for the user to access, such as a serial monitor, a webhook, or a screen.
 
-This guide go creating each of these devices one at a time.
+
+This guide will go through creating each of these devices one at a time.
+
+> [!NOTE]
+> There is a 5th class type, the utility class, which is used to add functionality to the other base classes but can't be used independently. This guide will only cover using utility devices, not creating them, as utilities are less formalized.
 
 ## Saving and Loading Configurations
 Both sensor and actor classes also inherit from the `DeviceConfig` class which provides an interface for saving and loading any desired configurations of these devices. These configurations are optional, so you only need to worry about it if your device needs it. Still, if you'd like to implement a configuration, this will take you through the process, otherwise you can skip to the section on the relevant device you want to create.
