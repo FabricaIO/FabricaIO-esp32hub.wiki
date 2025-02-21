@@ -16,23 +16,25 @@ First rename or copy the `platformio-example.ini` to `platformio.ini`, then clos
 > While no devices are required to be included in a configuration, it is strongly recommended to include at least one `LogReceiver` device as this greatly helps with any troubleshooting.
 
 ```ini
-[env:dfrobot_firebeetle2_esp32e] ; Change your env: here to match your board
+[env]
 platform = espressif32
-board = dfrobot_firebeetle2_esp32e ; Change your board here
 framework = arduino
 monitor_speed = 115200
-board_build.partitions = min_spiffs.csv
-lib_deps =     
-    bblanchon/ArduinoJson@^7.2.0
-    alanswx/ESPAsyncWiFiManager@^0.31
-    ottowinter/ESPAsyncWebServer-esphome@^3.2.2
-    fbiego/ESP32Time@^2.0.6
-    ; Add additional libraries here, can be links to git repositories
-    adafruit/Adafruit NeoPixel@^1.12.3
-    https://github.com/FabricaIO/actor-GenericOutput
-    https://github.com/FabricaIO/sensor-GenericAnalogInput
-    https://github.com/FabricaIO/eventreceiver-LEDIndicator
-    https://github.com/FabricaIO/logreceiver-SerialLogger
+; Add partition map here: e.g min_spiffs.csv
+lib_deps = 
+	bblanchon/ArduinoJson@^7.2.0
+	alanswx/ESPAsyncWiFiManager@^0.31
+	ottowinter/ESPAsyncWebServer-esphome@^3.2.2
+	fbiego/ESP32Time@^2.0.6
+	; Place additional libraries here
+	https://github.com/FabricaIO/actor-GenericOutput
+	https://github.com/FabricaIO/sensor-GenericAnalogInput
+	https://github.com/FabricaIO/eventreceiver-LEDIndicator
+	https://github.com/FabricaIO/logreceiver-SerialLogger
+
+; Add necessary board definitions here
+[env:dfrobot_firebeetle2_esp32e]
+board = dfrobot_firebeetle2_esp32e 
 ```
 Save your file after editing and let PlatformIO update.
 
@@ -109,7 +111,7 @@ bool DeviceLoader::LoadDevices() {
 ```
 
 #### Storage
-By default, the device hub will use an onboard partition of the flash memory for file storage. Also by default, this partition is shrunk to the smallest size to maximize space for the firmware code. If you don't need the extra code storage space, you can increase the size of the file partition by commenting out or removing the below line from the `platformio.ini` file:
+By default, the device hub will use an onboard partition of the flash memory for file storage. If you need extra code storage space, you can increase the size of the code partition by adding the below line to the `platformio.ini` file in the indicated place:
 
 ```ini
 board_build.partitions = min_spiffs.csv
