@@ -4,6 +4,9 @@ Adding a new device to the Fabrica-IO platform is highly encouraged! This guide 
 > [!WARNING]
 > All devices should _**not**_ use the Arduino `Serial`, or any other object, for providing debug or other information to the user. Instead, the `Logger` object should _**always**_ be used as a drop-in replacement.
 
+> [!NOTE]
+> It is _**strongly**_ recommended not to use `private` access but instead use `protected` for any internal class methods or parameters. This allows the device class to be easily inherited and extended, and for methods to be overwritten as needed by child classes. There are exceptions, but if unsure, use `protected`
+
 ## Basic Structure
 A device starts by inheriting one of several base classes that define what kind of device it is, and then should expand that general functionality to include the functionality of the specific device. Fabrica-IO devices rely heavily on inheritance and utility classes to extend this basic functionality in customizable ways. Every device starts as one of four base classes:
 * A sensor: This device is used to record measurements of any kind.
@@ -435,26 +438,26 @@ It is _**strongly recommended**_ to create a base device that does the bare mini
 >The below code is just an example structure, for the most up to date version, and to see the the actual implementation, please visit its repository [here](https://github.com/FabricaIO/actor-DFAutoPeristalticPump).
 ```cpp
 class DFAutoPeristalticPump : public DFPeristalticPump, public PeriodicTask {
-    private:
-        /// @brief Additional settings required
-        struct {
-            /// @brief Threshold below which to deliver a dose
-            int threshold;
+	protected:
+		/// @brief Additional settings required
+		struct {
+			/// @brief Threshold below which to deliver a dose
+			int threshold;
 
-            /// @brief If the pump should activate on a low reading
-            bool activeLow;
-        } add_config;
-        
-        /// @brief Used to track desired parameters 
-        ParameterTrigger trigger;
+			/// @brief If the pump should activate on a low reading
+			bool activeLow;
+		} add_config;
+		
+		/// @brief Used to track desired parameters 
+		ParameterTrigger trigger;
 
-        bool enableAuto(bool enable);
-        JsonDocument addAdditionalConfig();
-    public:
-        DFAutoPeristalticPump(int Pin, String ConfigFile = "DFAutoPump.json");
-        bool begin();
-        void runTask(long elapsed);
-        String getConfig();
-        bool setConfig(String config, bool save);
+		bool enableAuto(bool enable);
+		JsonDocument addAdditionalConfig();
+	public:
+		DFAutoPeristalticPump(int Pin, String ConfigFile = "DFAutoPump.json");
+		bool begin();
+		void runTask(long elapsed);
+		String getConfig();
+		bool setConfig(String config, bool save);
 };
 ```
