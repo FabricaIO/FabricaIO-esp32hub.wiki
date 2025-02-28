@@ -1,5 +1,5 @@
 # Setup
-Setting up a Fabrica hub is the first step to getting your system working. The preferred method is to use our builder tool on our website which will generate a firmware file that you can flash directly to your device (this is a forthcoming work in progress) and then skip to [Upload Web Interface](#upload-web-interface). For manual setup, please see below.
+Setting up a Fabrica-IO hub is the first step to getting your system working. The preferred method is to use our builder tool on by downloading it from this [repository](https://github.com/FabricaIO/FabricaIO-App), this will configure your project files as needed (this is a work in progress). Then skip to [Upload Web Interface](#upload-web-interface). For manual setup, please see below.
 
 ## Manual Setup
 ### Toolchain
@@ -7,6 +7,11 @@ Setting up a Fabrica hub is the first step to getting your system working. The p
 2. Next, follow the instructions to [install PlatformIO](https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode).
 3. Clone or download this repository to a folder.
 4. Open the project folder with in Visual Studio Code.
+
+### Rename Files
+Certain files are suffixed with the name `-example`, these files act as templates to be modified during project configuration and thus the example files are used to provide a consistent default configuration.
+
+First, rename the file in the `/src/` folder from `main-example.cpp` to `main.cpp`. Then follow the steps below to customize the rest of your files as needed. For more information on customizing settings in the `main.cpp` file, see the [Storage](#storage) section.
 
 ### Customize Configuration
 #### platformio.ini
@@ -117,7 +122,7 @@ By default, the device hub will use an onboard partition of the flash memory for
 board_build.partitions = min_spiffs.csv
 ```
 
-You can also use an SD or MMC card for storage instead, if you need a lot of file storage space. You can hook up an SD card via SPI or SDIO, or an MMC card via SDIO. To switch your storage, hook up the storage device to the correct bus/pins on your device hub, then change the code in the `setup()` function in the [`main.cpp`](https://github.com/FabricaIO/FabricaIO-esp32hub/blob/main/src/main.cpp) file shown below:
+You can also use an SD or MMC card for storage instead, if you need a lot of file storage space. You can hook up an SD card via SPI or SDIO, or an MMC card via SDIO. To switch your storage, hook up the storage device to the correct bus/pins on your device hub, then change the code in the `setup()` function in the [aforementioned](#rename-files) `main.cpp` file shown below:
 
 ```cpp
 // Start storage
