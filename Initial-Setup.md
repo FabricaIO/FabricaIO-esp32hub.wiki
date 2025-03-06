@@ -11,7 +11,7 @@ Setting up a Fabrica-IO hub is the first step to getting your system working. Th
 ### Rename Files
 Certain files are suffixed with the name `-example`, these files act as templates to be modified during project configuration and thus the example files are used to provide a consistent default configuration.
 
-First, rename the file in the `/src/` folder from `main-example.cpp` to `main.cpp`. Then follow the steps below to customize the rest of your files as needed. For more information on customizing settings in the `main.cpp` file, see the [Storage](#storage) section.
+First, rename the file in the `/src/` folder from `main-example.bak` to `main.cpp`. Then follow the steps below to customize the rest of your files as needed. For more information on customizing settings in the `main.cpp` file, see the [Storage](#storage) section.
 
 ### Customize Configuration
 #### platformio.ini
