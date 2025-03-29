@@ -38,6 +38,7 @@ String GenericAnalogInput::getConfig() {
     // Allocate the JSON document
     JsonDocument doc;
     // Assign current values
+    doc["Name"] = Description.name;
     doc["Pin"] = analog_config.Pin;
     doc["ADC_Voltage_mv"] = analog_config.ADC_Voltage_mv;
     doc["ADC_Resolution"] = analog_config.ADC_Resolution;
@@ -67,6 +68,7 @@ bool GenericAnalogInput::setConfig(String config, bool save) {
         return false;
     }
     // Assign loaded values
+    Description.name = doc["Name"].as<String>();
     analog_config.Pin = doc["Pin"].as<int>();
     analog_config.ADC_Voltage_mv = doc["ADC_Voltage_mv"].as<int>();
     analog_config.ADC_Resolution = doc["ADC_Resolution"].as<int>();
@@ -83,12 +85,12 @@ bool GenericAnalogInput::setConfig(String config, bool save) {
 ```
 
 ### Constructor
-For devices that take a configuration, it's recommended to include a constructor that can be used to set any default values. This is so that more than one of the same devices can be used on a hub without causing potential conflicts before the user can configure them.
+All `actor` and `sensor` devices require a constructor used to set the device name (required as the first parameter) and any additional default values. Other devices may use a constructor, but it has no requirements. This is so that more than one of the same devices can be used on a hub without causing potential conflicts before the user can configure them.
 > [!TIP]
 > If more than one instance of the device can be attached at the same time, the constructor should allow for the setting of any potentially conflicting parameters (configuration file path, pin numbers to use, etc...) so there won't be any conflicts at boot. It's best practice to put configuration files for sensor devices in the `/settings/sen/` folder, and for actor devices in the `/settings/act/` folder.
 
 ```cpp
-GenericAnalogInput::GenericAnalogInput(int Pin, String configFile) {
+GenericAnalogInput::GenericAnalogInput(String Name, int Pin, String configFile) : Sensor(Name) {
     config_path = "/settings/sen/" + configFile;
     analog_config.Pin = Pin;
 }
@@ -128,8 +130,9 @@ struct {
 /// @brief Stores measured values
 std::vector<double> values;
 
-virtual bool begin();
-virtual bool takeMeasurement();
+Sensor(String DeviceName);
+virtual bool begin() = 0;
+virtual bool takeMeasurement() = 0;
 virtual std::tuple<Sensor::calibration_response, String> calibrate(int step);
 ```
 The important things to note for right now are the `Description`, which you will use to describe the details of the sensor and is detailed below, the `values` vector which will store the results of any measurements, and the `begin`, `takeMeasurement`, and `calibrate` functions, which will be used to create the functionality for the sensor, and are described, with examples from [GenericAnalogInput](https://github.com/FabricaIO/sensor-GenericAnalogInput), further below.
@@ -144,12 +147,11 @@ The important things to note for right now are the `Description`, which you will
 * `version`: This is a version string for the code for this sensor
 
 ### `begin()`
-This function is optional, and is used to do any required setup or initialization for the sensor, including loading any saved configuration options. Will return a `true` or `false` based on if this setup succeeds or not.
+This function is required, and is used to do any required setup or initialization for the sensor, including loading any saved configuration options. Will return a `true` or `false` based on if this setup succeeds or not.
 ```cpp
 bool GenericAnalogInput::begin() {
     // Set description
     Description.type = "analog input";
-    Description.name = "Generic Analog Input";
     Description.parameterQuantity = 1;
     Description.parameters = {"Analog Signal"};
     Description.units = {"mv"};
@@ -250,7 +252,8 @@ struct {
     String version = "0.0.1";
 } Description;
 
-virtual bool begin();
+Actor(String DeviceName);
+virtual bool begin() = 0;
 virtual std::tuple<bool, String> receiveAction(int action, String payload = "");
 ```
 The important things to note for right now are the `Description`, which you will use to describe the details of the actor and is detailed below, and the `begin` and `receiveAction` functions, which will be used to create the functionality for the actor, and are described, with examples from [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput), further below.
@@ -258,19 +261,17 @@ The important things to note for right now are the `Description`, which you will
 ### Description
 * `actionQuantity`: This value is the number of actions the device can perform
 * `type`: This describes the type of actor this is
-* `name`: The is the name of the actor
 * `actions`: This is a map that maps the name of each available action to and ID number for that action
 * `id`: The id number of the actor
 * `version`: This is a version string for the code for this actor
 
 ### `begin()`
-This function is optional, and is used to do any required setup or initialization for the actor, including loading any saved configuration options. Will return a `true` or `false` based on if this setup succeeds or not.
+This function is required, and is used to do any required setup or initialization for the actor, including loading any saved configuration options. Will return a `true` or `false` based on if this setup succeeds or not.
 ```cpp
 bool GenericOutput::begin() {
     // Set description
     Description.actionQuantity = 1;
     Description.type = "output";
-    Description.name = "Generic Output";
     Description.actions = {{"state", 0}};
     bool result = false;
     // Create settings directory if necessary
