@@ -76,8 +76,8 @@ class DeviceLoader {
 
         LEDIndicator led{D8, 1};
         SerialLogger slogger;
-        GenericOutput output{D3};
-        GenericAnalogInput analogInput{A0};
+        GenericOutput output{"output", D3};
+        GenericAnalogInput analogInput{"input", A0};
 
         /******** End sensor, actor, receiver object declarations ********/
 };
