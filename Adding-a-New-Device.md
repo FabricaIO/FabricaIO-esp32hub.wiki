@@ -461,3 +461,97 @@ class DFAutoPeristalticPump : public DFPeristalticPump, public PeriodicTask {
 		bool setConfig(String config, bool save);
 };
 ```
+## Library.json File
+Each device also needs to be accompanied by a `library.json` file in a particular folder structure in order to be used by the Fabrica-IO App. The typical folder structure should be, at minimum, as follows:
+```ascii
+<repo-folder-name>
+  ├─ src
+  │   ├─ <device-name>.h
+  │   ├─ <device-name>.cpp
+  ├─ library.json
+```
+The `library.json` file is an extension of the PlatformIO standard, and can include any of the standard PlatformIO option as described [here](https://docs.platformio.org/en/latest/manifests/library-json/index.html). You should include at the very least the `name`, `version`, `description`, `repository`, `dependencies`, and `frameworks` properties. In addition, these custom Fabrica-IO properties should also be included:
+* `fabrica-io`: Root object for the rest of the properties
+* `name`: Name of the device
+* `type`: The device type, `0` for Sensor, `1` for Actor, `2` for EventReceiver, and `3` for LogReceiver
+* `category`: Category string for the device
+* `libname`: The name of the library class
+* `includes`: An array of strings to use for header files, see the example below.
+* `description`: String description of the device
+* `constructor`: This is an array of of constructor arrays, each is an array of parameters accepted by the constructors of the device library. Those constructor arrays are described with the following:
+    * `name`: The name of the parameter
+    * `type`: The C++ type of the parameter
+    * `description`: The description of the parameter
+    * `default`: The default value of the parameter
+An example of the full `library.json` file for the [DFCO2Sensor](https://github.com/FabricaIO/sensor-DFCO2Sensor) is given below:
+```json
+{
+  "name": "sensor-DFCO2Sensor",
+  "version": "0.5.0",
+  "description": "UART CO2 sensor",
+  "keywords": "Fabrica-IO, sensor, co2, uart",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FabricaIO/sensor-DFCO2Sensor.git"
+  },
+  "authors": 
+  [
+    {
+      "name": "Sam Groveman",
+      "email": "groveman@fabrica-io.com",
+      "url": "https://github.com/FabricaIO"
+    }
+  ],
+  "dependencies": {
+    "EspSoftwareSerial": "plerup/EspSoftwareSerial@^8.2.0"
+  },
+  "license": "GPLv3",
+  "homepage": "https://github.com/FabricaIO",
+  "frameworks": "arduino",
+  "platforms": "*",
+  "fabrica-io": {
+    "name": "CO2Sensor",
+    "type": 0,
+    "category": "gas sensor",
+    "libname": "DFCO2Sensor",
+    "includes": ["DFAiDFCO2SensorrQuality"],
+    "description": "UART CO2 sensor",
+    "constructor": 
+    [
+      [
+        {
+          "name": "SerialPort",
+          "type": "HardwareSerial*",
+          "description": "The serial port to use",
+          "default": ""
+        },
+        {
+          "name": "RX_Pin",
+          "type": "int",
+          "description": "The RX pin to use",
+          "default": "16"
+        },
+        {
+          "name": "TX_Pin",
+          "type": "int",
+          "description": "The TX pin to use",
+          "default": "17"
+        }
+      ],
+      [
+        {
+          "name": "RX_Pin",
+          "type": "int",
+          "description": "The RX pin to use",
+          "default": ""
+        },
+        {
+          "name": "TX_Pin",
+          "type": "int",
+          "description": "The TX pin to use",
+          "default": ""
+        }
+      ]
+    ]
+  }
+}
