@@ -182,7 +182,7 @@ bool GenericAnalogInput::takeMeasurement() {
 ```
 
 ### `calibrate(int step)`
-This function is optional and is used to run and calibration routines on the sensor. The `step` integer indicated which step in the calibration process should be performed, and a response should be a pair of values, one containing a string of text with a response or instructions for the user, and one containing a calibration response of one of thee options:
+This function is optional and is used to run and calibration routines on the sensor. The `step` integer indicating which step in the calibration process should be performed, and a response should be a pair of values, one containing a string of text with a response or instructions for the user, and one containing a calibration response of one of thee options:
 
 0. `error`: Indicates there was an error in the calibration process.
 1. `done`: Indicates that the calibration was completed successfully.
@@ -261,8 +261,7 @@ The important things to note for right now are the `Description`, which you will
 ### Description
 * `actionQuantity`: This value is the number of actions the device can perform
 * `type`: This describes the type of actor this is
-* `actions`: This is a map that maps the name of each available action to and ID number for that action
-* `id`: The id number of the actor
+* `actions`: This is a map that maps the name of each available action to an ID number for that action
 * `version`: This is a version string for the code for this actor
 
 ### `begin()`
