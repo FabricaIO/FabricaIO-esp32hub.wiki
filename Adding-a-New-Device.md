@@ -76,7 +76,7 @@ bool GenericAnalogInput::setConfig(String config, bool save) {
     analog_config.AverageSize = doc["AverageSize"].as<int>();
 
     if (save) {
-        if (!saveConfig(config_path, getConfig())) {
+        if (!saveConfig(config_path, config)) {
             return false;
         }
     }
