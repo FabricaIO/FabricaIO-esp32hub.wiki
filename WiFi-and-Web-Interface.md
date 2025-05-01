@@ -34,3 +34,8 @@ The default interface has several options:
 * `Reset WiFi Settings`: This will clear any saved WiFi networks on the hub
 
 To update the web interface, if desired, you should upload every file in the [`www`](https://github.com/FabricaIO/FabricaIO-esp32hub/tree/main/www) directory of this repository. Alternatively, you can restore a backup file you've created previously, or restore the [`Default-Web-Files.json`](https://github.com/FabricaIO/FabricaIO-esp32hub/blob/main/Default-Web-Files.json) backup file, which will load the default interface. Once done, you need to reboot the device to load the updated interface.
+
+## Updating the Firmware
+The ESP32 Hub as a build in firmware update page for OTA updates that should always be accessible when the device is connected to WiFi. It can be found at `/update` on the web interface. Once there, you can select a firmware file to flash your device with. Firmware files are produced whenever you compile code using the "Build" action on the [PlaformIO toolbar](https://docs.platformio.org/en/latest/integration/ide/vscode.html#platformio-toolbar). The firmware file will be found at `<project_directory>/.pio/build/<board_name>/firmware.bin`.
+> [!NOTE]
+> If you change your storage conflagration or partition map, you *must* update the firmware over USB, not using the web interface.
