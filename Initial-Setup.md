@@ -155,10 +155,10 @@ if (!Storage::begin(CLK, CMD, D0, D1, D2, D3)) {
 }
 ```
 
-Note that if you add or move an external storage device, no files will be transferred between the internal and external storage, you'll need to add all desired files from scratch.
+Note that if you add or remove an external storage device, no files will be transferred between the internal and external storage, you'll need to add all desired files manually.
 
 ### Upload Firmware
-If this the first time uploading the firmware you'll need plug your ESP device into your computer via the USB port and use `Upload` arrow on the [PlatformIO toolbar](https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode-toolbar). Otherwise, you can use the web interface to upload your firmware as documented [here]().
+If this the first time uploading the firmware you'll need plug your ESP device into your computer via the USB port and use `Upload` arrow on the [PlatformIO toolbar](https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode-toolbar). If your device has already been configured once and connected to your WiFi network, you can use the web interface to upload your firmware as documented [here](https://github.com/FabricaIO/FabricaIO-esp32hub/wiki/WiFi-and-Web-Interface#updating-the-firmware).
 
 ## Upload Web Interface
 While not required, it's strongly recommended that you connect your device to a WiFi network following [these instructions](https://github.com/FabricaIO/FabricaIO-esp32hub/wiki/WiFi-and-Web-Interface#connecting-to-wifi) and upload the default web interface files as detailed in [these instructions](https://github.com/FabricaIO/FabricaIO-esp32hub/wiki/WiFi-and-Web-Interface#connecting-to-the-web-interface).
