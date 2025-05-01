@@ -15,7 +15,7 @@ Once connected, open a browser and go to the address `http://192.168.4.1` (a pho
 Your Fabrica-IO hub will automatically reboot and should connect to the newly assigned network, if not, repeat this process.
 
 # Connecting to the Web Interface
-When in the default client mode, you can connect to the wen interface by opening a browser on a phone or computer on the same WiFi network as the hub and entering the hub's IP address in the browser address bar. The easiest way to currently find your hub's IP address is to look for it in the log output (such as the Serial monitor). The hub's IP address will be broadcast to the log towards to end of the hub's startup process.
+When in the default client mode, you can connect to the wen interface by opening a browser on a phone or computer on the same WiFi network as the hub and entering `http://fabricaio.local` into your browser's address bar, or entering the hub's IP address in the browser address bar. The easiest way to currently find your hub's IP address is to look for it in the log output (such as the Serial monitor). The hub's IP address will be broadcast to the log towards to end of the hub's startup process.
 
 The web interface is password protected (this password should be changed as soon as possible). The default username and password are:
 
