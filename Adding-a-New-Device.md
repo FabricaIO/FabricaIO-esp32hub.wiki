@@ -1,11 +1,23 @@
 # Device Creation
 Adding a new device to the Fabrica-IO platform is highly encouraged! This guide will help you create your new device and, if desired, submit it for review for inclusion in our official database.
 
-> [!WARNING]
-> All devices should _**not**_ use the Arduino `Serial`, or any other object, for providing debug or other information to the user. Instead, the `Logger` object should _**always**_ be used as a drop-in replacement.
+## Best Practices
+While these generally aren't hard-and-fast rules, these best practices should be observed when creating a device for Fabrica-IO.
 
-> [!NOTE]
-> It is _**strongly**_ recommended not to use `private` access but instead use `protected` for any internal class methods or parameters. This allows the device class to be easily inherited and extended, and for methods to be overwritten as needed by child classes. There are exceptions, but if unsure, use `protected`
+### Serial Logging
+All devices should _**not**_ use the Arduino `Serial`, or any other object, for providing debug or other information to the user. Instead, the `Logger` object should _**always**_ be used as a drop-in replacement. This should not be considered optional.
+
+### Class Access Levels
+It is _**strongly**_ recommended not to use `private` access but instead use `protected` for any internal class methods or parameters. This allows the device class to be easily inherited and extended, and for methods to be overwritten as needed by child classes. There are exceptions, but if unsure, use `protected`
+
+### Avoid Code Duplication
+Existing utility classes and methods should be used rather than reimplementing functionality. Be sure to review what features and utility classes are available. For instance, if you need to implement a webhook, the [Webhook](https://github.com/FabricaIO/util-Webhook) class should be used. Likewise, for accessing the current time on the device hub, the built-in static class `TimeInterface` should be used.
+
+### Make Code Modular
+For more complicated devices, think about if they can be broken out into several devices. For instance, to make an LED light that turns on and off with sunrise and sunset, it was broken out into a utility class that gets sunrise and sunset times, and an LED controller to control LEDs, and then combining those. This allows all the individual modules to be reused in other projects.
+
+### Document Code
+All code should be well documented and well commented. You can review the code and documentation in our [repositories](https://github.com/orgs/FabricaIO/repositories) for examples. Remember, these projects are meant to be shared, so make sure someone reading your code has a clear idea of what it does.
 
 ## Basic Structure
 A device starts by inheriting one of several base classes that define what kind of device it is, and then should expand that general functionality to include the functionality of the specific device. Fabrica-IO devices rely heavily on inheritance and utility classes to extend this basic functionality in customizable ways. Every device starts as one of four base classes:
