@@ -401,16 +401,16 @@ bool LEDIndicator::begin() {
 ### `receiveEvent(int event)`
 The function is used to receive, and react to, an event indicated by `event`. The types are events are described in the [EventBroadcaster](https://github.com/FabricaIO/FabricaIO-esp32hub/blob/main/lib/EventBroadcaster/src/EventBroadcaster.h) class, and outlined below:
 ```cpp
-enum Events { Clear, Starting, Ready, Updating, Rebooting, Running, WifiConfig, Error };
+enum Events { Clear, Running, Ready, Starting, WifiConfig, Updating, Rebooting, Error };
 ```
 
 0. `Clear`: Indicates that the previous event should be cleared if necessary
-1. `Starting`: Indicates that the sensor hub is starting up
+1. `Running`: Indicates that the automation (periodic tasks) are currently running
 2. `Ready`: Indicates that the senor hub has started successfully
-3. `Updating`: Indicates that the sensor hub is in the process of updating
-4. `Rebooting`: Indicates that the sensor hub has been told to reboot and is, or will shortly, be doing so
-5. `Running`: Indicates that the automation (periodic tasks) are currently running
-6. `WifiConfig`: Indicates the the sensor hub has been put into WiFi configuration mode and is ready for setup
+3. `Starting`: Indicates that the sensor hub is starting up
+4. `WifiConfig`: Indicates the the sensor hub has been put into WiFi configuration mode and is ready for setup
+5. `Updating`: Indicates that the sensor hub is in the process of updating
+6. `Rebooting`: Indicates that the sensor hub has been told to reboot and is, or will shortly, be doing so
 7. `Error`: Indicates an error has occurred
 
 An example of an implementation is given below:
@@ -487,14 +487,23 @@ The `library.json` file is an extension of the PlatformIO standard, and can incl
 * `type`: The device type, `0` for Sensor, `1` for Actor, `2` for EventReceiver, and `3` for LogReceiver
 * `category`: Category string for the device
 * `libname`: The name of the library class
-* `includes`: An array of strings to use for header files, see the example below.
+* `includes`: An array of strings to use for header files. Generally should be the name of the device's class, but can include other library header files if needed. See the example below.
 * `description`: String description of the device
 * `constructor`: This is an array of of constructor arrays, each is an array of parameters accepted by the constructors of the device library. Those constructor arrays are described with the following:
     * `name`: The name of the parameter
     * `type`: The C++ type of the parameter
     * `description`: The description of the parameter
     * `default`: The default value of the parameter
-An example of the full `library.json` file for the [DFCO2Sensor](https://github.com/FabricaIO/sensor-DFCO2Sensor) is given below:
+
+>[!NOTE]
+> The mandatory first constructor parameter `Name` is implied and not included in the `library.json` file.
+
+An example of the full `library.json` file for the [DFCO2Sensor](https://github.com/FabricaIO/sensor-DFCO2Sensor) is given below. It implements these constructors:
+```cpp
+DFCO2Sensor(String Name, HardwareSerial* SerialPort, int RX_Pin = 16, int TX_Pin = 17);
+DFCO2Sensor(String Name, int RX_Pin, int TX_pin);
+```
+And here is the `library.json` file:
 ```json
 {
   "name": "sensor-DFCO2Sensor",
@@ -525,7 +534,7 @@ An example of the full `library.json` file for the [DFCO2Sensor](https://github.
     "type": 0,
     "category": "gas sensor",
     "libname": "DFCO2Sensor",
-    "includes": ["DFAiDFCO2SensorrQuality"],
+    "includes": ["DFCO2Sensor"],
     "description": "UART CO2 sensor",
     "constructor": 
     [
