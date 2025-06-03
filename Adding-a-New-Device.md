@@ -19,6 +19,9 @@ For more complicated devices, think about if they can be broken out into several
 ### Document Code
 All code should be well documented and well commented. You can review the code and documentation in our [repositories](https://github.com/orgs/FabricaIO/repositories) for examples. Remember, these projects are meant to be shared, so make sure someone reading your code has a clear idea of what it does.
 
+### Destructors
+Since all device instances are created during boot, and should never be dynamically removed, destructors are not necessary in almost all cases. 
+
 ## Basic Structure
 A device starts by inheriting one of several base classes that define what kind of device it is, and then should expand that general functionality to include the functionality of the specific device. Fabrica-IO devices rely heavily on inheritance and utility classes to extend this basic functionality in customizable ways. Every device starts as one of four base classes:
 * A sensor: This device is used to record measurements of any kind.
