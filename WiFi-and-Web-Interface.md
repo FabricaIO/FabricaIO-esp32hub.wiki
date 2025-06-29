@@ -10,6 +10,9 @@ When you device hub is powered on for the first time, or if there isn't a WiFi n
 
 Once connected, open a browser and go to the address `http://192.168.4.1` (a phone may open this page automatically). Here you will be prompted to connect your device to an existing WiFi network, and should do so.
 
+> [!TIP]
+> Modern devices will often "helpfully" disconnect from networks without internet access and reconnect to a known good network. You may need to temporarily disable auto-connect on any networks in the area to stay connected to the device hub. You may also need to disable your mobile data connection during this setup process.
+
 (image here?)
 
 Your Fabrica-IO hub will automatically reboot and should connect to the newly assigned network, if not, repeat this process.
