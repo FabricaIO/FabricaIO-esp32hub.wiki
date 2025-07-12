@@ -1,1 +1,1 @@
-A full description of the device hub API can be found [here](https://petstore.swagger.io/?url=https://raw.githubusercontent.com/FabricaIO/FabricaIO-esp32hub/refs/heads/main/Fabrica-IO-API.json).
+A full description of the device hub API can be found [here](https://fabrica-io.azurewebsites.net/swagger/index.html?url=https://raw.githubusercontent.com/FabricaIO/FabricaIO-esp32hub/refs/heads/main/Fabrica-IO-API.json).
