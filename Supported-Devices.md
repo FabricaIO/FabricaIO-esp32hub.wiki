@@ -1,7 +1,6 @@
-# Supported Devices
 Below is a list of supported ESP32 chips and some of the features they support. While any board with a supported chip should work, there's also a list of tested and verified boards. If you want to use a board not on this list, it can be added in the [app project menu](https://github.com/FabricaIO/FabricaIO-App/wiki/App-Usage#project-menu).
 
-## Supported Chips
+# Supported Chips
 These are the chips that have been tested and verified with the Fabrica-IO ESP32 Hub platform, as well as a list of key features supported by each chip.
 
 | Chip Family   | DAC Support        | SDMMC Support      | Logger Interface                                                 |
@@ -11,7 +10,7 @@ These are the chips that have been tested and verified with the Fabrica-IO ESP32
 | ESP32-C3      | :x:                | :x:                | [USB CDC](https://github.com/FabricaIO/logreceiver-USBCDCLogger) |
 
 
-## Tested Boards
+# Tested Boards
 These are boards that have been tested and verified to work. Boards that are clones or similar enough to these can be used as drop-in replacements. The Platform-IO board definition that works for each board is given, as well as a link to an example place to purchase, though no guarantee is made that purchase links will always be valid.
 
 | Name                    | Platform-IO Definition     | Purchase Link                                                                       |
