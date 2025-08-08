@@ -1,4 +1,4 @@
-Below is a list of supported ESP32 chips and some of the features they support. While any board with a supported chip should work, there's also a list of tested and verified boards. If you want to use a board not on this list, it can be added in the [app project menu](https://github.com/FabricaIO/FabricaIO-App/wiki/App-Usage#project-menu).
+Below is a list of supported ESP32 chips and some of their key features. While any board with a supported chip should work, there's also a list of tested and verified boards below.
 
 # Supported Chips
 These are the chips that have been tested and verified with the Fabrica-IO ESP32 Hub platform, as well as a list of key features supported by each chip.
@@ -11,7 +11,7 @@ These are the chips that have been tested and verified with the Fabrica-IO ESP32
 
 
 # Tested Boards
-These are boards that have been tested and verified to work. Boards that are clones or similar enough to these can be used as drop-in replacements. The Platform-IO board definition that works for each board is given, as well as a link to an example place to purchase, though no guarantee is made that purchase links will always be valid.
+These are boards that have been tested and verified to work. Boards that are clones or similar enough to these can be used as drop-in replacements. If you want to use a board not on this list, it can be added in the [app project menu](https://github.com/FabricaIO/FabricaIO-App/wiki/App-Usage#project-menu). The Platform-IO board definition that works for each board is given, as well as a link to an example place to purchase, though no guarantee is made that purchase links will always be valid.
 
 | Name                    | Platform-IO Definition     | Purchase Link                                                                       |
 | ----------------------- | -------------------------- | ----------------------------------------------------------------------------------- |
