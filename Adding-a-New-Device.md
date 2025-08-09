@@ -520,8 +520,7 @@ And here is the `library.json` file:
     "type": "git",
     "url": "https://github.com/FabricaIO/sensor-DFCO2Sensor.git"
   },
-  "authors": 
-  [
+  "authors": [
     {
       "name": "Sam Groveman",
       "email": "groveman@fabrica-io.com",
@@ -535,15 +534,16 @@ And here is the `library.json` file:
   "homepage": "https://github.com/FabricaIO",
   "frameworks": "arduino",
   "platforms": "*",
-  "fabrica-io": {
+  "fabricaio": {
     "name": "CO2Sensor",
     "type": 0,
     "category": "gas sensor",
     "libname": "DFCO2Sensor",
-    "includes": ["DFCO2Sensor"],
+    "includes": [
+      "DFCO2Sensor"
+    ],
     "description": "UART CO2 sensor",
-    "constructor": 
-    [
+    "constructor": [
       [
         {
           "name": "SerialPort",
@@ -581,3 +581,4 @@ And here is the `library.json` file:
     ]
   }
 }
+```
