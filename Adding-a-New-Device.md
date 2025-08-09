@@ -503,7 +503,10 @@ The `library.json` file is an extension of the PlatformIO standard, and can incl
 
 An example of the full `library.json` file for the [DFCO2Sensor](https://github.com/FabricaIO/sensor-DFCO2Sensor) is given below. It implements these constructors:
 ```cpp
+// User hardware serial
 DFCO2Sensor(String Name, HardwareSerial* SerialPort, int RX_Pin = 16, int TX_Pin = 17);
+
+// Use software serial
 DFCO2Sensor(String Name, int RX_Pin, int TX_pin);
 ```
 And here is the `library.json` file:
