@@ -441,11 +441,11 @@ Once you have a base device working, an advanced feature is the ability to exten
 * [DeviceConfig](https://github.com/FabricaIO/FabricaIO-esp32hub/tree/main/lib/DeviceConfig/src): Let's devices load and save user configurable options
 
 >[!TIP]
->The DeviceConfig class in already included by default with all sensors and actors as described [above](https://github.com/FabricaIO/FabricaIO-esp32hub/wiki/Adding-a-New-Device/_edit#saving-and-loading-configurations), so it won't be covered here.
+>The DeviceConfig class is already included by default with all sensors and actors as described [above](https://github.com/FabricaIO/FabricaIO-esp32hub/wiki/Adding-a-New-Device/_edit#saving-and-loading-configurations), so it won't be covered here.
 
-External utility classes are optionally included in a hub's code when needed, and can be instantiated in a device class to access their functionality. Examples of external utility classes include:
+External utility classes are optionally included in a hub's code when needed; they should not be inherited but instead composed by being instantiated in a device class to access their functionality. Examples of external utility classes include:
 
-* [Webhook](https://github.com/FabricaIO/util-Webhook): Provides an easy way for devices to make wabhook calls
+* [Webhook](https://github.com/FabricaIO/util-Webhook): Provides an easy way for devices to make webhook calls
 * [ParamaterTrigger](https://github.com/FabricaIO/util-ParameterTrigger): Provides an easy way for devices to check the value of one or more sensor parameters and optionally trigger an action based on that value. This is often combined with the [PeriodicTask](https://github.com/FabricaIO/FabricaIO-esp32hub/tree/main/lib/PeriodicTask/src) functionality
 
 It is _**strongly recommended**_ to create a base device that does the bare minimum to function before creating additional devices that inherit that base device and add in these utility classes as needed. This allows devices to easily be maintained, while also granting them the flexibility to have their functionality easily customized. As an example, the below [automatic pump](https://github.com/FabricaIO/actor-DFAutoPeristalticPump) takes the base [peristaltic pump](https://github.com/FabricaIO/actor-DFPeristalticPump) and extends it with both periodic task and parameter trigger functionality:
