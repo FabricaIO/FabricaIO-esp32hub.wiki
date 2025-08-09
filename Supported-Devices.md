@@ -1,4 +1,6 @@
-Below is a list of supported ESP32 chips and some of their key features. While any board with a supported chip should work, there's also a list of tested and verified boards below.
+Below is a list of supported ESP32 chips and some of their key features.
+> [!NOTE]
+> While any board with a supported chip should work, there's also a list of tested and verified boards below.
 
 # Supported Chips
 These are the chips that have been tested and verified with the Fabrica-IO ESP32 Hub platform, as well as a list of key features supported by each chip.
