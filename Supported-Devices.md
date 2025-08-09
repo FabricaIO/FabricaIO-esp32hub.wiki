@@ -21,7 +21,7 @@ These are boards that have been tested and verified to work. Boards that are clo
 | ESP32-DevKit            | esp32doit-devkit-v1        | [Amazon](https://www.amazon.com/ESP-WROOM-32-Development-Microcontroller-Integrated-Compatible/dp/B08D5ZD528) |
 | ESP32-DevKit-C          | esp32doit-devkit-v1        | [Amazon](https://www.amazon.com/ESP-WROOM-32-Development-Microcontroller-Integrated-Compatible/dp/B0CR5Y2JVD) |
 | WEMOS LOLIN S3          | lolin_s3                   | [Ali Express](https://www.aliexpress.us/item/3256804457160611.html)                 |
-| ESP32-S3 N16R8 generic  | lolin_s3                   | [Ali Express](www.aliexpress.us/item/3256807743520878.html) NB: Variant is N16R8    |
+| ESP32-S3 N16R8 generic  | lolin_s3                   | [Ali Express](https://www.aliexpress.us/item/3256807743520878.html) NB: Variant is N16R8    |
 | Adafruit QT Py ESP32-S3 | adafruit_qtpy_esp32s3_n4r2 | [Adafruit](https://www.adafruit.com/product/5426)                                   |
 | Adafruit QT Py ESP32-C3 | adafruit_qtpy_esp32c3      | [Adafruit](https://www.adafruit.com/product/5405)                                   |
 | ESP32-S3 Zero           | adafruit_qtpy_esp32s3_n4r2 | [Ali Express](https://www.aliexpress.us/item/3256806984814685.html)                 |
