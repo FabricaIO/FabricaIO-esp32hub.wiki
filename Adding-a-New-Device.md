@@ -476,7 +476,7 @@ class DFAutoPeristalticPump : public DFPeristalticPump, public PeriodicTask {
 };
 ```
 ## Library.json File
-Each device also needs to be accompanied by a `library.json` file in a particular folder structure in order to be used by the Fabrica-IO App. The typical folder structure should be, at minimum, as follows:
+Each device (excluding utility classes) also needs to be accompanied by a `library.json` file in a particular folder structure in order to be used by the Fabrica-IO App. The typical folder structure should be, at minimum, as follows:
 ```ascii
 <repo-folder-name>
   ├─ src
