@@ -11,7 +11,7 @@ These are the chips that have been tested and verified with the Fabrica-IO ESP32
 
 
 # Tested Boards
-These are boards that have been tested and verified to work. Boards that are clones or similar enough to these can be used as drop-in replacements. If you want to use a board not on this list, you can try finding and compatible [Platform-IO board definition](https://docs.platformio.org/en/latest/boards/#espressif-32) and adding in the [app project menu](https://github.com/FabricaIO/FabricaIO-App/wiki/App-Usage#project-menu). The Platform-IO board definition that works for each board is given, as well as a link to an example place to purchase, though no guarantee is made that purchase links will always be valid.
+These are boards that have been tested and verified to work. Boards that are clones or similar enough to these can be used as drop-in replacements. If you want to use a board not on this list, you can try finding a compatible [Platform-IO board definition](https://docs.platformio.org/en/latest/boards/#espressif-32) and adding in the [app project menu](https://github.com/FabricaIO/FabricaIO-App/wiki/App-Usage#project-menu). The Platform-IO board definition that works for each board is given, as well as a link to an example place to purchase, though no guarantee is made that purchase links will always be valid.
 
 | Name                    | Platform-IO Definition     | Purchase Link                                                                       |
 | ----------------------- | -------------------------- | ----------------------------------------------------------------------------------- |
