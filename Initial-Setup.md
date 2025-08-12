@@ -1,5 +1,5 @@
 # Setup
-Setting up a Fabrica-IO hub is the first step to getting your system working. The preferred method is to use our builder tool on by downloading it from this [repository](https://github.com/FabricaIO/FabricaIO-App), this will configure your project files as needed (this is a work in progress). Then skip to [Upload Web Interface](#upload-web-interface). For manual setup, please see below.
+Setting up a Fabrica-IO hub is the first step to getting your system working. The preferred method is to use our builder app by downloading it from this [repository](https://github.com/FabricaIO/FabricaIO-App), this will configure your project files as needed. Then skip to [Upload Web Interface](#upload-web-interface). For manual setup, please see below.
 
 ## Manual Setup
 ### Toolchain
