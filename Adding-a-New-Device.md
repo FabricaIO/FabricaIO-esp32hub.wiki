@@ -168,8 +168,8 @@ bool GenericAnalogInput::begin() {
     // Set description
     Description.type = "analog input";
     Description.parameterQuantity = 1;
-    Description.parameters = {"Analog Signal"};
-    Description.units = {"mv"};
+    Description.parameters = {"Analog Signal", "ADC Reading"};
+    Description.units = {"mv", "raw"};
     values.resize(Description.parameterQuantity);
     bool result = false;
     // Check if config exists
