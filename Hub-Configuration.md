@@ -16,13 +16,13 @@ This is the username needed to access the web interface and API. The default val
 This is the password needed to access the web interface and API. the default value is `Fabrica`.
 
 ## useNTP
-This enables, to disables, regularly syncing the time of the device hub via NPT. This only works if the device is in [station](#wificlient) mode and has access to the internet
+This enables, to disables, regularly syncing the time of the device hub via NTP. This only works if the device is in [station](#wificlient) mode and has access to the internet.
 
 ## ntpUpdatePeriod
 This is the time interval, in minutes, between each NTP update. The device hub will also attempt to update the time during boot.
 
 ## ntpServer1, ntpServer2, ntpServer3
-These are the address names or IP addresses of the NTP servers the device hub will attempt to use when syncing the time. `ntpServer1` has hte highest priority.
+These are the address names or IP addresses of the NTP servers the device hub will attempt to use when syncing the time. `ntpServer1` has the highest priority.
 
 ## gmtOffset
 This is the timezone offset, in seconds, of the device from GMT. This should be the offset in standard time, for daylight savings time see below.
@@ -31,7 +31,7 @@ This is the timezone offset, in seconds, of the device from GMT. This should be 
 This is the number of seconds to adjust the time when daylight savings time is active. For example, a value of `3600` will adjust the clock forward one hour for daylight savings time.
 
 ## WiFiClient
-This controls whether the device hub will act as a WiFi client to connect to a known WiFi nentwork (station mode) or broadcast its own WiFi network (access point mode). This requires a reboot to take effect.
+This controls whether the device hub will act as a WiFi client to connect to a known WiFi network (station mode) or broadcast its own WiFi network (access point mode). This requires a reboot to take effect.
 
 ## configSSID
 This the SSID (WiFi network name) that the hub will broadcast when the hub cannot find a known network to connect to, or when it's in [access point](#wificlient) mode.
