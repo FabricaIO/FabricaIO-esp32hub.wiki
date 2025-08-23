@@ -46,7 +46,7 @@ This is the hostname of the device hub on the network, and is also the name used
 This enables, or disables, the device hub using mDNS to advertise its address using its hostname. This requires a reboot to take effect.
 
 ## useDigestAuth
-By default the web interface and API us [HTTP basic auth](https://en.wikipedia.org/wiki/Basic_access_authentication), enable this to switch to using [HTTP digest auth](https://en.wikipedia.org/wiki/Digest_access_authentication) for the web interface and API. Digest auth is significantly more secure that basic auth, but it is more complicated to use and less widely supported. Digest auth will also generate approximately twice as many HTTP requests per call as basic auth. A better option is to put the device hub behind a reverse proxy with HTTPS configured. This requires a reboot to take effect.
+By default the web interface and API us [HTTP basic auth](https://en.wikipedia.org/wiki/Basic_access_authentication), enable this to switch to using [HTTP digest auth](https://en.wikipedia.org/wiki/Digest_access_authentication) for the web interface and API. Digest auth is significantly more secure than basic auth, but it is more complicated to use and less widely supported. Digest auth will also generate approximately twice as many HTTP requests per call as basic auth. A better option is to put the device hub behind a reverse proxy with HTTPS configured. Changing this setting requires a reboot to take effect.
 
 > [!WARNING]
 > The OTA option on the [Fabrica-IO desktop app](https://github.com/FabricaIO/FabricaIO-App) does not support updating a device using digest auth. If you want to perform an OTA update of a device hub from the Fabrica-IO app, you must first switch it to using basic auth.
