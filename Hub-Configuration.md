@@ -4,7 +4,7 @@ Here is a list of all the configuration options available on the device hub with
 This enables or disables the global task loop that runs any actors with periodic tasks. Also, before the tasks are run fresh measurements are also taken on every sensor, so this can also be sued to update sensor measurements regularly.
 
 ## period
-This is the time, in milliseconds, that the task loop waits before running the loop again. The minimum value the task loop will run at is 100 ms, any value set below this is ignored in favor of 100.
+This is the time, in milliseconds, that the task loop waits before running the loop again. The minimum value the task loop will run at is 1ms regardless of any lower value set.
 
 > [!NOTE]
 > The task loop period delay is applied after all tasks have finished running. So if a task takes 2 seconds to complete, the task loop will have an effective period of 2 seconds plus the period value.
