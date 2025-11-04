@@ -445,8 +445,9 @@ Once you have a base device working, an advanced feature is the ability to exten
 
 External utility classes are optionally included in a hub's code when needed; they should not be inherited but instead composed by being instantiated in a device class to access their functionality. Examples of external utility classes include:
 
-* [Webhook](https://github.com/FabricaIO/util-Webhook): Provides an easy way for devices to make webhook calls
-* [ParamaterTrigger](https://github.com/FabricaIO/util-ParameterTrigger): Provides an easy way for devices to check the value of one or more sensor parameters and optionally trigger an action based on that value. This is often combined with the [PeriodicTask](https://github.com/FabricaIO/FabricaIO-esp32hub/tree/main/lib/PeriodicTask/src) functionality
+* [Webhook](https://github.com/FabricaIO/util-Webhook): Provides an easy way for devices to make webhook calls.
+* [ParameterGetter](https://github.com/FabricaIO/util-ParameterGetter): Provides an easy way for devices to check the value of one or more sensor parameters. This is often combined with the [PeriodicTask](https://github.com/FabricaIO/FabricaIO-esp32hub/tree/main/lib/PeriodicTask/src) functionality.
+* [ActionTrigger](https://github.com/FabricaIO/util-ActionTrigger): Provides as easy way for devices to trigger an action on another device. Often combined with ParameterGetter and/or PeriodicTask to create automations.
 
 It is _**strongly recommended**_ to create a base device that does the bare minimum to function before creating additional devices that inherit that base device and add in these utility classes as needed. This allows devices to easily be maintained, while also granting them the flexibility to have their functionality easily customized. As an example, the below [automatic pump](https://github.com/FabricaIO/actor-DFAutoPeristalticPump) takes the base [peristaltic pump](https://github.com/FabricaIO/actor-DFPeristalticPump) and extends it with both periodic task and parameter trigger functionality:
 >[!CAUTION]
