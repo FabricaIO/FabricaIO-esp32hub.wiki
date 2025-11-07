@@ -9,9 +9,9 @@ Setting up a Fabrica-IO hub is the first step to getting your system working. Th
 4. Open the project folder with in Visual Studio Code.
 
 ### Rename Files
-Certain files are suffixed with the name `-example`, these files act as templates to be modified during project configuration and thus the example files are used to provide a consistent default configuration.
+Certain files contain `-example` in their name, these files act as templates to be modified during project configuration and thus the example files are used to provide a consistent default configuration.
 
-First, rename the file in the `/src/` folder from `main-example.bak` to `main.cpp`. Then follow the steps below to customize the rest of your files as needed. For more information on customizing settings in the `main.cpp` file, see the [Storage](#storage) section.
+First, rename the file in the `/src/` folder from `main-example.bak` to `main.cpp`. Then rename any files or folders with `-example` in their name to remove the `-example` from the name, leaving the file extension unchanged. Next, follow the steps below to customize the rest of your files as needed. For more information on customizing settings in the `main.cpp` file, see the [Storage](#storage) section.
 
 ### Customize Configuration
 #### platformio.ini
