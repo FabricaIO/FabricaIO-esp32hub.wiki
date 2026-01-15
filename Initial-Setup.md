@@ -6,7 +6,7 @@ Setting up a Fabrica-IO hub is the first step to getting your system working. Th
 1. Download and install [Visual Studio Code](https://code.visualstudio.com/).
 2. Next, follow the instructions to [install PlatformIO](https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode).
 3. Clone or download this repository to a folder.
-4. Open the project folder with in Visual Studio Code.
+4. Open the project folder with Visual Studio Code.
 
 ### Rename Files
 Certain files contain `-example` in their name, these files act as templates to be modified during project configuration and thus the example files are used to provide a consistent default configuration.
