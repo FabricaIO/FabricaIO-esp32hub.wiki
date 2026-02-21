@@ -1,7 +1,7 @@
 Here is a list of all the configuration options available on the device hub with a brief explanation of each.
 
 ## tasksEnabled
-This enables or disables the global task loop that runs any actors with periodic tasks. Also, before the tasks are run fresh measurements are also taken on every sensor, so this can also be sued to update sensor measurements regularly.
+This enables or disables the global task loop that runs any actors with periodic tasks. Also, before the tasks are run fresh measurements are also taken on every sensor, so this can also be used to update sensor measurements regularly.
 
 ## period
 This is the time, in milliseconds, that the task loop waits before running the loop again. The minimum value the task loop will run at is 1ms regardless of any lower value set.
