@@ -269,7 +269,7 @@ struct {
 
 Actor(String DeviceName);
 virtual bool begin() = 0;
-virtual std::tuple<bool, String> receiveAction(int action, String payload = "");
+virtual std::pair<bool, String> receiveAction(const int action, const String& payload = "");
 ```
 The important things to note for right now are the `Description`, which you will use to describe the details of the actor and is detailed below, and the `begin` and `receiveAction` functions, which will be used to create the functionality for the actor, and are described, with examples from [GenericOutput](https://github.com/FabricaIO/actor-GenericOutput), further below.
 
@@ -299,14 +299,14 @@ bool GenericOutput::begin() {
 }
 ```
 
-### `receiveAction(int action, String payload)`
-This function is used to receive a request to perform an action, with `action` being the action ID to perform, and the `payload` is a (optionally JSON) string of data to be used by the action. This function should return a tuple (pair) of values with the second being a response message, and the first being a `true` or 'false`, with the 'true' indicating the response string is JSON formatted.
+### `receiveAction(const int action, const String& payload)`
+This function is used to receive a request to perform an action, with `action` being the action ID to perform, and the `payload` is a (optionally JSON) string of data to be used by the action. This function should return a pair of values with the second being a response message, and the first being a `true` or 'false`, with the 'true' indicating the response string is JSON formatted.
 ```cpp
 /// @brief Receives a action
 /// @param action The action to process (only option is 0 for set output)
 /// @param payload A 0 or 1 to set the pin low or high
 /// @return JSON response with OK
-std::tuple<bool, String> GenericOutput::receiveAction(int action, String payload) {
+std::pair<bool, String> GenericOutput::receiveAction(const int action, const String& payload) {
     if (action == 0) {
         digitalWrite(output_config.Pin, payload.toInt());
     }    
